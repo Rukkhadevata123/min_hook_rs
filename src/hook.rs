@@ -1,7 +1,7 @@
 //! Hook management for MinHook-rs
 //!
 //! This module provides the main API for creating, enabling, disabling, and managing function hooks.
-//! It is a direct port of MinHook's hook.c, maintaining compatibility with the original C implementation.
+//! It is a direct port of MinHook's hook.c.
 //!
 //! The core logic includes:
 //! - Global hook manager with thread-safe access (using Mutex)
@@ -140,7 +140,7 @@ impl HookManager {
     /// Finds the index of a hook entry by target address.
     fn find_hook_entry(&self, target: *mut c_void) -> usize {
         for i in 0..self.hooks.size {
-            if std::ptr::eq(target, self.hooks.items[i].target) {
+            if ptr::eq(target, self.hooks.items[i].target) {
                 return i;
             }
         }

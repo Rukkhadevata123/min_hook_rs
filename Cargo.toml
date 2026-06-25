@@ -1,6 +1,6 @@
 [package]
 name = "min_hook_rs"
-version = "2.2.0"
+version = "2.2.1"
 edition = "2024"
 license = "MIT"
 authors = ["Rukkhadevata123 <rukkhadevata@foxmail.com>"]
@@ -12,16 +12,10 @@ readme = "README.md"
 keywords = ["hook", "windows", "x64", "function", "detour"]
 categories = ["os::windows-apis", "development-tools", "api-bindings"]
 exclude = [
-    "examples/",
-    "minhook/",
     ".github/",
-    "*.exe",
-    "*.dll",
     "target/",
     ".vscode/",
     "Cargo.lock",
-    "gs_bilibili/",
-    "fpsunlock/",
 ]
 
 [package.metadata.docs.rs]
@@ -49,38 +43,6 @@ features = [
     "Win32_Storage",
     "Win32_Storage_FileSystem",
 ]
-
-[dependencies.serde_json]
-version = "1.0"
-
-# Basic Hook Example
-[[example]]
-name = "basic_hook"
-path = "examples/basic_hook.rs"
-
-# MessageBox Examples
-[[example]]
-name = "simple_messagebox_hook"
-path = "examples/messagebox/simple_messagebox_hook.rs"
-crate-type = ["cdylib"]
-
-[[example]]
-name = "simple_injector"
-path = "examples/messagebox/simple_injector.rs"
-
-[[example]]
-name = "messagebox_test"
-path = "examples/messagebox/messagebox_test.rs"
-
-# Notepad Examples
-[[example]]
-name = "notepad_hook_dll"
-path = "examples/notepad/notepad_hook_dll.rs"
-crate-type = ["cdylib"]
-
-[[example]]
-name = "notepad_injector"
-path = "examples/notepad/notepad_injector.rs"
 
 [profile.release]
 lto = true
